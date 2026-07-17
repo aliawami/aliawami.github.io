@@ -115,7 +115,7 @@ export const buildTimeline = [
       'flutter_security_detection checks for jailbreak/root, Frida instrumentation, emulators, hook frameworks, and debuggers before the app functions — wired directly into go_router as a navigation guard.',
     usedBy: 'Built for apps like Mubarram that handle financial data and can\'t risk running on a compromised device.',
     stack: ['Flutter', 'iOS', 'Android', 'go_router', 'pub.dev'],
-    version: 'v0.1.2',
+    version: 'v0.2.1',
     link: 'https://pub.dev/packages/flutter_security_detection',
   },
   {
