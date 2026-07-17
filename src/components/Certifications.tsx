@@ -1,5 +1,5 @@
 import { useInView } from '../hooks/useInView';
-import { certifications, education } from '../data';
+import { featuredCertification, otherCertificationsSummary, education } from '../data';
 
 export default function Certifications() {
   const { ref, inView } = useInView(0.05);
@@ -54,20 +54,11 @@ export default function Certifications() {
             <h2 className="font-display font-bold text-3xl md:text-4xl text-white mb-12 leading-tight">
               Continuous Learning
             </h2>
-            <div className="space-y-1">
-              {certifications.map((c, i) => (
-                <div
-                  key={i}
-                  className="flex items-start gap-4 py-3.5 border-b border-white/[0.04] last:border-0 group hover:bg-white/[0.02] rounded-lg px-2 -mx-2 transition-colors duration-150 cursor-default"
-                >
-                  <span className="text-sky-600 mt-0.5 text-[10px] shrink-0">◆</span>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-slate-300 text-sm group-hover:text-white transition-colors">{c.name}</p>
-                    <p className="text-slate-600 text-xs mt-0.5">{c.issuer} · {c.year}</p>
-                  </div>
-                </div>
-              ))}
+            <div className="card-base rounded-xl p-5 mb-4">
+              <p className="text-slate-200 text-sm font-medium mb-1">{featuredCertification.name}</p>
+              <p className="text-slate-500 text-xs">{featuredCertification.issuer} · {featuredCertification.year}</p>
             </div>
+            <p className="text-slate-500 text-xs leading-relaxed">{otherCertificationsSummary}</p>
           </div>
         </div>
       </div>

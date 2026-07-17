@@ -18,11 +18,16 @@ export default function Hero() {
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 pt-24 pb-16 w-full">
-        {/* Status badge */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/5 mb-8">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-emerald-400 text-xs font-medium tracking-wide">Available for opportunities</span>
-        </div>
+        {/* Founder note */}
+        <a
+          href="https://mubrram.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 text-xs text-slate-500 hover:text-slate-300 mb-8 transition-colors duration-150"
+        >
+          <span className="w-1 h-1 rounded-full bg-violet-400/70" />
+          Building Mubrram — compliance tooling for Saudi freelancers
+        </a>
 
         {/* Name */}
         <h1 className="font-display font-bold leading-[0.9] tracking-tight mb-6">
@@ -49,7 +54,7 @@ export default function Hero() {
         {/* CTAs */}
         <div className="flex flex-wrap gap-3 mb-16">
           <a
-            href="#projects"
+            href="#work"
             className="px-6 py-3 bg-sky-500 hover:bg-sky-400 text-slate-900 font-semibold rounded-xl transition-colors duration-200 text-sm font-display"
           >
             View Projects
