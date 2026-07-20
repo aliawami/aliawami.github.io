@@ -38,10 +38,15 @@ export default function BuildTimeline() {
                 );
               }
 
-              if (node.status === 'in_review') {
+              if (node.status === 'in_review' || node.status === 'launched') {
+                const isLaunched = node.status === 'launched';
                 return (
                   <div key={node.id} className="md:pl-10 relative">
-                    <div className="absolute left-[-5px] top-2 hidden md:block w-2.5 h-2.5 rounded-full bg-amber-400/80 ring-4 ring-[#040912]" />
+                    <div
+                      className={`absolute left-[-5px] top-2 hidden md:block w-2.5 h-2.5 rounded-full ring-4 ring-[#040912] ${
+                        isLaunched ? 'bg-emerald-400' : 'bg-amber-400/80'
+                      }`}
+                    />
                     <div className="card-base rounded-2xl p-6 border-white/[0.06] max-w-lg">
                       <div className="flex items-center justify-between gap-4 mb-3">
                         <h3 className="font-display font-semibold text-white text-lg">
@@ -52,16 +57,20 @@ export default function BuildTimeline() {
                             </span>
                           )}
                         </h3>
-                        <StatusPill status="in_review" />
+                        <StatusPill status={node.status} />
                       </div>
                       <p className="text-slate-400 text-sm leading-relaxed mb-5">{node.description}</p>
                       <a
                         href={node.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/20 hover:bg-amber-500/15 transition-colors"
+                        className={`inline-flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-lg border transition-colors ${
+                          isLaunched
+                            ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20 hover:bg-emerald-500/15'
+                            : 'bg-amber-500/10 text-amber-300 border-amber-500/20 hover:bg-amber-500/15'
+                        }`}
                       >
-                        Join the waitlist
+                        {isLaunched ? 'Download on the App Store' : 'Join the waitlist'}
                         <ArrowIcon />
                       </a>
                     </div>
@@ -134,17 +143,18 @@ export default function BuildTimeline() {
   );
 }
 
-function StatusPill({ status }: { status: 'shipped' | 'in_review' }) {
-  const isShipped = status === 'shipped';
+function StatusPill({ status }: { status: 'shipped' | 'in_review' | 'launched' }) {
+  const isGreen = status === 'shipped' || status === 'launched';
+  const label = status === 'shipped' ? 'Shipped' : status === 'launched' ? 'Launched' : 'In Review';
   return (
     <span
       className={`shrink-0 text-xs px-2.5 py-0.5 rounded-full font-medium border whitespace-nowrap ${
-        isShipped
+        isGreen
           ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
           : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
       }`}
     >
-      {isShipped ? 'Shipped' : 'In Review'}
+      {label}
     </span>
   );
 }

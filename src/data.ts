@@ -102,7 +102,24 @@ export const experience = [
   },
 ];
 
-export const buildTimeline = [
+export interface BuildTimelineNode {
+  id: string;
+  name: string;
+  nameAr?: string;
+  status: 'shipped' | 'in_review' | 'launched' | 'next';
+  date?: string;
+  tagline?: string;
+  problem?: string;
+  solution?: string;
+  usedBy?: string;
+  description?: string;
+  stack?: string[];
+  version?: string;
+  link?: string;
+  note?: string;
+}
+
+export const buildTimeline: BuildTimelineNode[] = [
   {
     id: 'flutter_security_detection',
     name: 'flutter_security_detection',
@@ -136,13 +153,13 @@ export const buildTimeline = [
     id: 'mubarram',
     name: 'Mubarram',
     nameAr: 'مُبرم',
-    status: 'in_review' as const,
+    status: 'launched' as const,
     date: '2026',
     tagline: 'Freelancer contract & invoice management — Arabic-first, Saudi market',
     description:
-      'An Arabic-first contract and invoice management app for Saudi freelancers, with automatic ZATCA-compliant invoicing. Currently in review — waitlist open.',
+      'An Arabic-first contract and invoice management app for Saudi freelancers, with ZATCA-compliant invoicing when a tax number is added. Live on the App Store now.',
     stack: ['Flutter', 'Supabase', 'PostgreSQL', 'go_router', 'hooks_riverpod', 'saudi_verify'],
-    link: 'https://mubrram.app',
+    link: 'https://apps.apple.com/sa/app/%D9%85-%D8%A8%D8%B1%D9%85/id6772779462',
   },
   {
     id: 'next',
