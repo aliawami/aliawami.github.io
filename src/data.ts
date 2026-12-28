@@ -1,5 +1,9 @@
+import contractsShot from './assets/mubrram/en-contracts.webp';
+import invoicesShot from './assets/mubrram/en-invoices.webp';
+import quotationShot from './assets/mubrram/en-quotation.webp';
+
 export const stats = [
-  { value: '10+', label: 'Years Experience' },
+  { value: '5+', label: 'Years in Mobile' },
   { value: '5+', label: 'Enterprise Apps' },
   { value: '2', label: 'Open Source Packages' },
 ];
@@ -12,17 +16,10 @@ export const meta = {
   linkedin: 'https://www.linkedin.com/in/ali-awami/',
   github: 'https://github.com/aliawami',
   summary:
-    'Mobile developer with 10+ years of experience, specializing in Flutter and iOS for the past five years. Delivered production-grade applications for Aramco through Tech Mahindra and SBM, leading cross-functional teams and driving measurable improvements in performance, architecture, and development efficiency. Proven ability to enter unfamiliar technology stacks under real project pressure — including learning Android and Flutter on live client engagements — and deliver results.',
+    'I build Flutter and iOS apps from first design to App Store release. Five years of enterprise delivery through Tech Mahindra and SBM, and now my own app, Mubrram.',
 };
 
-export const skillGroups = [
-  { label: 'Mobile', skills: ['Flutter', 'iOS (Swift, SwiftUI, UIKit)', 'Android (Kotlin)'] },
-  { label: 'Architecture', skills: ['Clean Architecture', 'Repository Pattern', 'MVVM', 'MVC', 'Protocol-Oriented Programming'] },
-  { label: 'State Management', skills: ['Riverpod', 'flutter_hooks', 'hooks_riverpod'] },
-  { label: 'Backend & APIs', skills: ['Django REST Framework', 'Supabase', 'Firebase', 'PostgreSQL', 'RESTful Services', 'Vapor (Swift)'] },
-  { label: 'Tools & Platforms', skills: ['Git', 'GitHub', 'Figma', 'Xcode', 'Android Studio'] },
-  { label: 'Other', skills: ['go_router', 'OOP', 'Swift Package Manager', 'Core Data', 'App Store & Play Store'] },
-];
+export const tools = ['Git', 'GitHub', 'Xcode', 'Android Studio'];
 
 export const experience = [
   {
@@ -71,7 +68,7 @@ export const experience = [
     period: 'Oct 2020 – Oct 2023',
     projects: [
       {
-        name: 'IKTVA Project — Confidential Client · 2021–2023',
+        name: 'Supplier Compliance Project — Confidential Client · 2021–2023',
         bullets: [
           'Scoped and delivered an initial 3-screen Flutter build that grew to 20 screens as client requirements expanded after early results; applied DRY and SOLID principles with adaptive per-device-orientation layouts to absorb the 6x scope growth without bloating the codebase.',
           'Drove continuous improvement initiatives that shortened development cycles and reduced costs, strengthening client retention on a high-profile account.',
@@ -114,12 +111,31 @@ export interface BuildTimelineNode {
   usedBy?: string;
   description?: string;
   stack?: string[];
-  version?: string;
   link?: string;
+  site?: string;
+  screenshots?: { src: string; alt: string }[];
   note?: string;
 }
 
 export const buildTimeline: BuildTimelineNode[] = [
+  {
+    id: 'mubrram',
+    name: 'Mubrram',
+    nameAr: 'مُبرم',
+    status: 'launched' as const,
+    date: '2026',
+    tagline: 'Freelancer contract & invoice management — Arabic-first, Saudi market',
+    description:
+      'An Arabic-first contract and invoice management app for Saudi freelancers, with ZATCA-compliant invoicing when a tax number is added. Live on the App Store.',
+    stack: ['Flutter', 'Supabase', 'PostgreSQL', 'go_router', 'hooks_riverpod', 'saudi_verify'],
+    link: 'https://apps.apple.com/sa/app/%D9%85-%D8%A8%D8%B1%D9%85/id6772779462',
+    site: 'https://mubrram.app/en/',
+    screenshots: [
+      { src: contractsShot, alt: 'Mubrram contracts list showing sent, accepted, draft and completed contracts' },
+      { src: invoicesShot, alt: 'Mubrram invoices list with paid, sent and cancelled invoices in riyals' },
+      { src: quotationShot, alt: 'Mubrram quotation screen with buttons to issue an invoice or start a contract' },
+    ],
+  },
   {
     id: 'flutter_security_detection',
     name: 'flutter_security_detection',
@@ -129,10 +145,9 @@ export const buildTimeline: BuildTimelineNode[] = [
     problem:
       'Flutter apps handling sensitive data — contracts, invoices, financial records — have no built-in way to know if they\'re running on a compromised device before trusting it with that data.',
     solution:
-      'flutter_security_detection checks for jailbreak/root, Frida instrumentation, emulators, hook frameworks, and debuggers before the app functions — wired directly into go_router as a navigation guard.',
-    usedBy: 'Built for apps like Mubarram that handle financial data and can\'t risk running on a compromised device.',
-    stack: ['Flutter', 'iOS', 'Android', 'go_router', 'pub.dev'],
-    version: 'v0.2.1',
+      'flutter_security_detection checks for jailbreak/root, Frida instrumentation, emulators, hook frameworks, and debuggers before the app functions — through a gate widget that works with any router, plus checks that repeat while the app runs.',
+    usedBy: 'Built for apps like Mubrram that handle financial data and can\'t risk running on a compromised device.',
+    stack: ['Flutter', 'iOS', 'Android'],
     link: 'https://pub.dev/packages/flutter_security_detection',
   },
   {
@@ -144,22 +159,9 @@ export const buildTimeline: BuildTimelineNode[] = [
     problem: 'Every Saudi app reinvents ID, IBAN, and ZATCA validation — usually badly, and usually more than once.',
     solution:
       'One tested package for it: National ID/Iqama, mobile with carrier detection, IBAN, and ZATCA-format VAT — published, versioned, and independently checkable on pub.dev.',
-    usedBy: 'Mubarram itself, for IBAN and VAT validation.',
-    stack: ['Dart', 'Dart 3 Sealed Classes', 'pub.dev'],
-    version: 'v0.1.1',
+    usedBy: 'Mubrram itself, for IBAN and VAT validation.',
+    stack: ['Dart', 'Dart 3 Sealed Classes'],
     link: 'https://pub.dev/packages/saudi_verify',
-  },
-  {
-    id: 'mubarram',
-    name: 'Mubarram',
-    nameAr: 'مُبرم',
-    status: 'launched' as const,
-    date: '2026',
-    tagline: 'Freelancer contract & invoice management — Arabic-first, Saudi market',
-    description:
-      'An Arabic-first contract and invoice management app for Saudi freelancers, with ZATCA-compliant invoicing when a tax number is added. Live on the App Store now.',
-    stack: ['Flutter', 'Supabase', 'PostgreSQL', 'go_router', 'hooks_riverpod', 'saudi_verify'],
-    link: 'https://apps.apple.com/sa/app/%D9%85-%D8%A8%D8%B1%D9%85/id6772779462',
   },
   {
     id: 'next',
