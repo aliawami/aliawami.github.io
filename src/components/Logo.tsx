@@ -6,7 +6,7 @@
 
 export function LogoMark({ size = 28 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 80 80" fill="none" aria-label="Ali Alawami">
+    <svg width={size} height={size} viewBox="0 0 80 80" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="arch-nav" x1="18" y1="14" x2="62" y2="68" gradientUnits="userSpaceOnUse">
           <stop stopColor="#38bdf8" />
@@ -41,7 +41,7 @@ export function LogoMark({ size = 28 }: { size?: number }) {
 
 export function LogoMarkWithBg({ size = 40 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 80 80" fill="none" aria-label="Ali Alawami">
+    <svg width={size} height={size} viewBox="0 0 80 80" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="arch-bg" x1="18" y1="14" x2="62" y2="68" gradientUnits="userSpaceOnUse">
           <stop stopColor="#38bdf8" />

@@ -29,7 +29,7 @@ export default function Certifications() {
                   <div className="absolute left-[-3px] top-2 w-1.5 h-1.5 rounded-full bg-sky-500" />
                   <p className="font-display font-semibold text-white mb-1">{e.degree}</p>
                   <p className="text-slate-400 text-sm">{e.school}</p>
-                  <p className="text-slate-600 text-xs mt-1">{e.location} · {e.year}</p>
+                  <p className="text-slate-400 text-xs mt-1">{e.location} · {e.year}</p>
                 </div>
               ))}
             </div>
@@ -41,7 +41,7 @@ export default function Certifications() {
                 {[{ lang: 'Arabic', level: 'Native' }, { lang: 'English', level: 'Professional' }].map(l => (
                   <div key={l.lang} className="card-base rounded-xl px-4 py-3">
                     <p className="font-display font-semibold text-white text-sm">{l.lang}</p>
-                    <p className="text-slate-500 text-xs mt-0.5">{l.level}</p>
+                    <p className="text-slate-400 text-xs mt-0.5">{l.level}</p>
                   </div>
                 ))}
               </div>
@@ -56,9 +56,9 @@ export default function Certifications() {
             </h2>
             <div className="card-base rounded-xl p-5 mb-4">
               <p className="text-slate-200 text-sm font-medium mb-1">{featuredCertification.name}</p>
-              <p className="text-slate-500 text-xs">{featuredCertification.issuer} · {featuredCertification.year}</p>
+              <p className="text-slate-400 text-xs">{featuredCertification.issuer} · {featuredCertification.year}</p>
             </div>
-            <p className="text-slate-500 text-xs leading-relaxed">{otherCertificationsSummary}</p>
+            <p className="text-slate-400 text-xs leading-relaxed">{otherCertificationsSummary}</p>
           </div>
         </div>
       </div>

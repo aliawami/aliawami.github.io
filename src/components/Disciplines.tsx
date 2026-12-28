@@ -1,4 +1,5 @@
 import { useInView } from '../hooks/useInView';
+import { tools } from '../data';
 
 const disciplines = [
   {
@@ -7,7 +8,7 @@ const disciplines = [
     subtitle: 'Cross-Platform Mobile',
     description:
       'Production-grade iOS and Android applications from a single Dart codebase. Clean Architecture, Riverpod state management, go_router, and feature-first project structure — engineered for teams and long-term maintenance.',
-    tags: ['Dart', 'Riverpod', 'go_router', 'Clean Architecture', 'Play Store', 'App Store'],
+    tags: ['Dart', 'Riverpod', 'go_router', 'flutter_hooks', 'Clean Architecture', 'Repository Pattern', 'Android (Kotlin)'],
     accent: 'from-sky-400 to-cyan-400',
     border: 'hover:border-sky-500/25',
     glow: 'group-hover:opacity-100',
@@ -26,7 +27,7 @@ const disciplines = [
     subtitle: 'Swift & SwiftUI',
     description:
       'Native iOS applications built end-to-end in Swift and SwiftUI. Protocol-oriented design, MVVM architecture, Core Data, and full Xcode toolchain experience — from first commit to App Store submission.',
-    tags: ['Swift', 'SwiftUI', 'UIKit', 'Core Data', 'Swift Package Manager', 'Vapor'],
+    tags: ['Swift', 'SwiftUI', 'UIKit', 'Core Data', 'MVVM', 'Swift Package Manager'],
     accent: 'from-slate-300 to-slate-400',
     border: 'hover:border-slate-400/25',
     glow: 'group-hover:opacity-100',
@@ -45,7 +46,7 @@ const disciplines = [
     subtitle: 'REST APIs & Backend',
     description:
       'Backend services and REST APIs purpose-built to serve mobile clients. Django REST Framework, Supabase with row-level security, PostgreSQL, and authentication flows — structured for security and scale.',
-    tags: ['Python', 'Django REST Framework', 'Supabase', 'PostgreSQL', 'Firebase', 'RLS'],
+    tags: ['Python', 'Django REST Framework', 'Supabase', 'PostgreSQL', 'Firebase', 'RLS', 'Vapor (Swift)'],
     accent: 'from-emerald-400 to-green-400',
     border: 'hover:border-emerald-500/25',
     glow: 'group-hover:opacity-100',
@@ -84,18 +85,18 @@ export default function Disciplines() {
 
   return (
     <section
-      id="about"
+      id="skills"
       ref={ref as React.RefObject<HTMLElement>}
       className={`py-28 px-6 fade-up ${inView ? 'visible' : ''}`}
     >
       <div className="max-w-6xl mx-auto">
-        <p className="text-sky-400 text-xs font-mono tracking-widest uppercase mb-4">— What I Build</p>
+        <p className="text-sky-400 text-xs font-mono tracking-widest uppercase mb-4">— Skills</p>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-16">
           <h2 className="font-display font-bold text-4xl md:text-5xl text-white leading-tight">
             Four disciplines.<br />
-            <span className="text-slate-500">One developer.</span>
+            <span className="text-slate-400">One developer.</span>
           </h2>
-          <p className="text-slate-500 text-sm max-w-xs leading-relaxed">
+          <p className="text-slate-400 text-sm max-w-xs leading-relaxed">
             From native mobile to backend to UI research — the full delivery chain, no handoff gaps.
           </p>
         </div>
@@ -145,6 +146,11 @@ export default function Disciplines() {
             </div>
           ))}
         </div>
+
+        <p className="mt-8 text-slate-400 text-sm">
+          <span className="text-slate-300 font-medium">Everyday tools: </span>
+          {tools.join(', ')}
+        </p>
       </div>
     </section>
   );

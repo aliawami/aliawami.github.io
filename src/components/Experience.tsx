@@ -40,14 +40,14 @@ export default function Experience() {
                     <span className="text-sky-400 font-medium text-sm">· {job.company}</span>
                   </div>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                    <span className="inline-flex items-center gap-1.5 text-slate-500">
+                    <span className="inline-flex items-center gap-1.5 text-slate-400">
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 9v7.5" />
                       </svg>
                       {job.period}
                     </span>
-                    <span className="text-slate-700">·</span>
-                    <span className="inline-flex items-center gap-1.5 text-slate-500">
+                    <span className="text-slate-700" aria-hidden="true">·</span>
+                    <span className="inline-flex items-center gap-1.5 text-slate-400">
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
                         <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
@@ -70,8 +70,8 @@ export default function Experience() {
                       <ul className="space-y-3 ml-4">
                         {proj.bullets.map((b, k) => (
                           <li key={k} className="flex gap-3 text-slate-400 text-sm leading-relaxed">
-                            <span className="text-sky-600 mt-[5px] shrink-0 text-[10px]">◆</span>
-                            {b}
+                            <span aria-hidden="true" className="text-sky-600 mt-[5px] shrink-0 text-[10px]">◆</span>
+                            <span className="min-w-0">{b}</span>
                           </li>
                         ))}
                       </ul>

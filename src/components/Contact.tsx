@@ -21,7 +21,7 @@ export default function Contact() {
 
         <h2 className="font-display font-bold text-4xl md:text-6xl text-white mb-6 leading-tight">
           Let's build<br />
-          <span className="gradient-text">something great.</span>
+          something great.
         </h2>
 
         <p className="text-slate-400 leading-relaxed mb-12 max-w-xl mx-auto">
@@ -39,12 +39,12 @@ export default function Contact() {
           {meta.email}
         </a>
 
-        <div className="flex justify-center gap-6">
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">
           <a
             href={meta.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2.5 text-slate-500 hover:text-sky-400 transition-colors text-sm group"
+            className="flex items-center gap-2.5 min-h-11 text-slate-400 hover:text-sky-400 transition-colors text-sm group"
           >
             <span className="p-2 rounded-xl bg-white/[0.04] border border-white/[0.07] group-hover:border-sky-500/20 transition-colors">
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -57,7 +57,7 @@ export default function Contact() {
             href={meta.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2.5 text-slate-500 hover:text-sky-400 transition-colors text-sm group"
+            className="flex items-center gap-2.5 min-h-11 text-slate-400 hover:text-sky-400 transition-colors text-sm group"
           >
             <span className="p-2 rounded-xl bg-white/[0.04] border border-white/[0.07] group-hover:border-sky-500/20 transition-colors">
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -67,10 +67,10 @@ export default function Contact() {
             GitHub
           </a>
           <a
-            href="https://pub.dev/publishers/aliawami"
+            href="https://pub.dev/packages/flutter_security_detection"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2.5 text-slate-500 hover:text-sky-400 transition-colors text-sm group"
+            className="flex items-center gap-2.5 min-h-11 text-slate-400 hover:text-sky-400 transition-colors text-sm group"
           >
             <span className="p-2 rounded-xl bg-white/[0.04] border border-white/[0.07] group-hover:border-sky-500/20 transition-colors">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
