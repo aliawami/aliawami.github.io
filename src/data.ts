@@ -12,7 +12,7 @@ export const meta = {
   name: 'Ali Alawami',
   title: 'Senior Flutter & iOS Developer',
   location: 'Eastern Province, Saudi Arabia',
-  email: 'aliawami@proton.me',
+  email: 'ali@aliawami.com',
   linkedin: 'https://www.linkedin.com/in/ali-awami/',
   github: 'https://github.com/aliawami',
   summary:
